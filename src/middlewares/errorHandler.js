@@ -4,3 +4,5 @@ const errorHandler = (err, req, res, next) => {
     const errorMessage = err.message || "Internal server error";
     res.status(status).json({success: false, message: errorMessage});
 }
+
+module.exports = errorHandler
