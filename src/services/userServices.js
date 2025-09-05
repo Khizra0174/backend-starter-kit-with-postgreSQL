@@ -1,0 +1,40 @@
+const prisma = require('../../prisma/client');
+
+const createUser = async (data) => {
+    const newUser = await prisma.user.create({ data });
+    return newUser;
+};
+
+
+const getUserById = async (id) => {
+    const user = await prisma.user.findUnique({ 
+        where: { id: Number(id),
+        select: { id: true, email: true, name: true, createdAt: true, updatedAt: true }
+    } });
+    if (!user) {
+      const err = new Error('User is not found');
+      err.status = 404;
+      throw err;
+    }
+    return user;
+};
+
+const updateUser = async (id, data) => {
+    const updatedUser = await prisma.user.update({ where: { id: Number(id) }, data });
+    return updatedUser;
+};
+
+
+const deleteUser = async (id) => {
+    const user = await prisma.user.findUnique({ where: { id: Number(id) } });
+    if (!user) {
+      const err = new Error('User not found');
+      err.status = 404;
+      throw err;
+    }
+    const deletedUser = await prisma.user.delete({ where: { id: Number(id) } });
+    return deletedUser;
+};
+
+
+module.exports = { createUser, getUserById, updateUser, deleteUser };
