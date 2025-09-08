@@ -6,4 +6,4 @@ const updateUser = Joi.object({
     password: Joi.string().min(8)
 });
 
-module.exports = { createUser, updateUser};
+module.exports = {updateUser};

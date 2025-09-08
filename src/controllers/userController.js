@@ -1,23 +1,5 @@
 const userService = require('../services/userServices');
 
-
-const create = async (req, res, next) => {
-    try {
-        const payload = req.body;
-        const user = await userService.createUser(payload);
-        res.status(201).json({ success: true, data: user });
-    } 
-    catch (err) {
-        // To handle unique constraint error for email
-        if (err.code === 'P2002') {
-           err.message='Email already in use';
-        }
-        next(err);
-    }
-};
-
-
-
 const getOne = async (req, res, next) => {
     try {
         const user = await userService.getUserById(req.params.id);
@@ -62,4 +44,4 @@ const remove = async (req, res, next) => {
 };
 
 
-module.exports = { create, getOne, update, remove };
+module.exports = { getOne, update, remove };

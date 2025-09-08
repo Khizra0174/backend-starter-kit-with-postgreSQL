@@ -1,11 +1,5 @@
 const prisma = require('../../prisma/client');
 
-const createUser = async (data) => {
-    const newUser = await prisma.user.create({ data });
-    return newUser;
-};
-
-
 const getUserById = async (id) => {
     const userId = Number(id);
     if(Number.isNaN(userId)){
@@ -55,4 +49,4 @@ const deleteUser = async (id) => {
 };
 
 
-module.exports = { createUser, getUserById, updateUser, deleteUser };
+module.exports = { getUserById, updateUser, deleteUser };
