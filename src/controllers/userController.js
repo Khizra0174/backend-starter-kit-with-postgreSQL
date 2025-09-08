@@ -35,8 +35,8 @@ const remove = async (req, res, next) => {
         if (!user){
             return res.status(404).json({ success: false, message: 'User not found' });
         }
-        await userService.deleteUser(req.params.id);
-        res.status(204).send();
+        const removedUser = await userService.deleteUser(req.params.id);
+        res.status(204).send({ success: true, data: removedUser});
     } 
     catch (err) {
         next(err);
