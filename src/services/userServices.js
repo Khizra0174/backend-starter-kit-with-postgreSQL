@@ -26,7 +26,11 @@ const updateUser = async (id, data) => {
         err.status = 400;
         throw err;
     }
-    const updatedUser = await prisma.user.update({ where: { id: userId }, data });
+    const updatedUser = await prisma.user.update({ 
+        where: { id: userId },
+        data,
+        select: { id: true, email: true, name: true, createdAt: true, updatedAt: true }
+    });
     return updatedUser;
 };
 
@@ -38,14 +42,17 @@ const deleteUser = async (id) => {
         err.status = 400;
         throw err;
     }
-    const user = await prisma.user.findUnique({ where: { id: userId } });
+    const user = await prisma.user.findUnique({ 
+        where: { id: userId },
+        select: { id: true, email: true, name: true, createdAt: true, updatedAt: true }
+    });
     if (!user) {
       const err = new Error('User not found');
       err.status = 404;
       throw err;
     }
-    const deletedUser = await prisma.user.delete({ where: { id: Number(id) } });
-    return deletedUser;
+    await prisma.user.delete({ where: { id: Number(id) } });
+    return user;
 };
 
 
