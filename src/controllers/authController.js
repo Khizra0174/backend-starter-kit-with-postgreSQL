@@ -4,7 +4,7 @@ const register = async (req, res, next) => {
     try {
         const userData = req.body;
         const {token ,user} = await authServices.registerUser(userData);
-        res.status(201).json({ success: true, data: user, token: token });
+        return res.status(201).json({ success: true, data: user, token: token });
     } 
     catch (err) {
         // To handle unique constraint error for email
@@ -16,4 +16,15 @@ const register = async (req, res, next) => {
     }
 };
 
-module.exports = {register}
+const login = async (req, res, next) => {
+  try {
+    const userData = req.body;
+    const token = await authServices.loginUser(userData);
+    return res.json({success: true,data: token});
+  } 
+  catch (err) {
+    next(err);
+  }
+};
+
+module.exports = {register, login}
