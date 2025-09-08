@@ -26,13 +26,25 @@ const getUserById = async (id) => {
 };
 
 const updateUser = async (id, data) => {
-    const updatedUser = await prisma.user.update({ where: { id: Number(id) }, data });
+    const userId = Number(id);
+    if(Number.isNaN(userId)){
+        const err= new Error("Invalid user id");
+        err.status = 400;
+        throw err;
+    }
+    const updatedUser = await prisma.user.update({ where: { id: userId }, data });
     return updatedUser;
 };
 
 
 const deleteUser = async (id) => {
-    const user = await prisma.user.findUnique({ where: { id: Number(id) } });
+    const userId = Number(id);
+    if(Number.isNaN(userId)){
+        const err= new Error("Invalid user id");
+        err.status = 400;
+        throw err;
+    }
+    const user = await prisma.user.findUnique({ where: { id: userId } });
     if (!user) {
       const err = new Error('User not found');
       err.status = 404;
