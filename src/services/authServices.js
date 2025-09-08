@@ -26,7 +26,7 @@ const registerUser = async(data) =>{
     });
 
     const token = jwt.sign({userId:user.id},config.secret_key,{expiresIn: config.secret_key_expires_in});
-    return {token ,user};
+    return token;
 
 }
 
