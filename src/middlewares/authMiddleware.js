@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const config = require("./src/config/evn");
+const config = require('../config/evn');
 
 const authMiddleware = (req,res,next) =>{
     const authHeader = req.headers.authorization || req.headers.Authorization;
