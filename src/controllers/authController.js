@@ -3,8 +3,8 @@ const authServices = require('../services/authServices');
 const register = async (req, res, next) => {
     try {
         const userData = req.body;
-        const {token ,user} = await authServices.registerUser(userData);
-        return res.status(201).json({ success: true, data: user, token: token });
+        const token = await authServices.registerUser(userData);
+        return res.status(201).json({ success: true, data: token });
     } 
     catch (err) {
         // To handle unique constraint error for email
@@ -27,4 +27,21 @@ const login = async (req, res, next) => {
   }
 };
 
-module.exports = {register, login}
+const profile = async (req, res, next) => {
+  try {
+    const userId = req.user.userId;
+    if (!userId){
+        const err = new Error("Unauthorized");
+        err.status = 401;
+        throw err;
+    }
+    const user = await authServices.userProfile(userId);
+    return res.json({ success: true, data: user });
+  } 
+  catch (err) {
+    next(err);
+  }
+};
+
+
+module.exports = {register, login, profile}
