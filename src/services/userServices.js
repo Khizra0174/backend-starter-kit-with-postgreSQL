@@ -7,10 +7,16 @@ const createUser = async (data) => {
 
 
 const getUserById = async (id) => {
+    const userId = Number(id);
+    if(Number.isNaN(userId)){
+        const err= new Error("Invalid user id");
+        err.status = 400;
+        throw err;
+    }
     const user = await prisma.user.findUnique({ 
-        where: { id: Number(id),
+        where: { id: userId },
         select: { id: true, email: true, name: true, createdAt: true, updatedAt: true }
-    } });
+     });
     if (!user) {
       const err = new Error('User is not found');
       err.status = 404;
